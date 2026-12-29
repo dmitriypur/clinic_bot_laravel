@@ -512,13 +512,16 @@ class OneCBookingService
             'appointment_source' => $appointmentSource,
             'source' => $submissionSource ?: null,
             'type' => $submissionType ?: null,
-        ], $this->extractUtmPayload($extraPayload));
+        ], $this->extractTrackingPayload($extraPayload));
     }
 
-    protected function extractUtmPayload(array $payload): array
+    protected function extractTrackingPayload(array $payload): array
     {
         return array_filter(
             Arr::only($payload, [
+                'site_user_id',
+                'ym_client_id',
+                'yclid',
                 'utm_source',
                 'utm_medium',
                 'utm_campaign',

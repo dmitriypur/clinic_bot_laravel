@@ -93,6 +93,9 @@ class ApplicationController extends Controller
             'type' => ['nullable', 'string', Rule::in([
                 Application::SUBMISSION_TYPE_APPOINTMENT_FORM,
             ])],
+            'site_user_id' => 'nullable|integer|min:1',
+            'ym_client_id' => 'nullable|string|max:255',
+            'yclid' => 'nullable|string|max:255',
             'utm_source' => 'nullable|string|max:255',
             'utm_medium' => 'nullable|string|max:255',
             'utm_campaign' => 'nullable|string|max:255',
@@ -503,6 +506,9 @@ class ApplicationController extends Controller
         $extraPayload = [];
 
         foreach ([
+            'site_user_id',
+            'ym_client_id',
+            'yclid',
             'utm_source',
             'utm_medium',
             'utm_campaign',

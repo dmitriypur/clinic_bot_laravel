@@ -851,6 +851,9 @@ class BookingWidgetApiContractTest extends TestCase
                 Mockery::type(Application::class),
                 Mockery::type(Branch::class),
                 Mockery::on(fn (array $payload): bool => ($payload['utm_source'] ?? null) === 'google'
+                    && ($payload['site_user_id'] ?? null) === 42
+                    && ($payload['ym_client_id'] ?? null) === '12345678901234567890'
+                    && ($payload['yclid'] ?? null) === '98765432109876543210'
                     && ($payload['utm_medium'] ?? null) === 'cpc'
                     && ($payload['utm_campaign'] ?? null) === 'kids'
                     && ($payload['utm_content'] ?? null) === 'button-a'
@@ -872,6 +875,9 @@ class BookingWidgetApiContractTest extends TestCase
             'appointment_datetime' => '2025-01-02 09:00',
             'full_name' => 'Пациент 1С',
             'phone' => '79990000001',
+            'site_user_id' => 42,
+            'ym_client_id' => '12345678901234567890',
+            'yclid' => '98765432109876543210',
             'utm_source' => 'google',
             'utm_medium' => 'cpc',
             'utm_campaign' => 'kids',

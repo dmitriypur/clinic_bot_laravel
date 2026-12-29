@@ -11,6 +11,8 @@ class ProductionDeploymentConfigurationTest extends TestCase
         $workflow = file_get_contents(dirname(__DIR__, 2).'/.github/workflows/deploy.yml');
         $deploy = file_get_contents(dirname(__DIR__, 2).'/scripts/deploy-release.sh');
 
+        $this->assertStringNotContainsString('booking:verify-staging', $deploy);
+        $this->assertStringNotContainsString('booking:verify-staging', $workflow);
         $this->assertStringContainsString('booking:verify-monitoring-config', $deploy);
         $this->assertStringContainsString('queue:restart', $deploy);
         $this->assertStringContainsString('systemctl is-active --quiet cron', $deploy);
